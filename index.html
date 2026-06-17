@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Physics MCQ Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .opt {
+      background: #334155;
+      color: white;
+    }
+
+    .opt:hover {
+      background: #475569;
+    }
+
+    .correct {
+      background: green !important;
+    }
+
+    .wrong {
+      background: red !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>⚡ Physics MCQ Game</h2>
+
+<div class="box">
+  <h3 id="question">Loading...</h3>
+
+  <div id="options"></div>
+
+  <p id="explanation"></p>
+
+  <h4>Score: <span id="score">0</span></h4>
+
+  <button onclick="nextQ()">Next Question</button>
+</div>
+
+<script src="questions.js"></script>
+
+<script>
+let current = {};
+let score = 0;
+
+function loadQuestion() {
+  current = questions[Math.floor(Math.random() * questions.length)];
+
+  document.getElementById("question").innerText = current.question;
+  document.getElementById("explanation").innerText = "";
+
+  let optDiv = document.getElementById("options");
+  optDiv.innerHTML = "";
+
+  current.options.forEach((opt, index) => {
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.className = "opt";
+
+    btn.onclick = () => checkAnswer(index, btn);
+
+    optDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(index, btn) {
+  let buttons = document.querySelectorAll(".opt");
+
+  if (index === current.answer) {
+    btn.classList.add("correct");
+    score++;
+    document.getElementById("score").innerText = score;
+  } else {
+    btn.classList.add("wrong");
+    buttons[current.answer].classList.add("correct");
+  }
+
+  document.getElementById("explanation").innerText = current.explanation;
+
+  buttons.forEach(b => b.disabled = true);
+}
+
+function nextQ() {
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
